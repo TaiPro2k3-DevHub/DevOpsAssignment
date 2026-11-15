@@ -1,0 +1,14 @@
+services:
+  stack:
+    container_name: f8-cloud-terraform
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./:/workspace
+      - ${HOME}/.aws:/root/.aws:ro
+    environment:
+      - AWS_PROFILE=personal
+    working_dir: /workspace
+    stdin_open: true
+    tty: true

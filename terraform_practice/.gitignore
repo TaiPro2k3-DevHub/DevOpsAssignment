@@ -1,0 +1,10 @@
+# Provider binaries and modules downloaded by `terraform init`
+**/.terraform/
+
+# State files can contain sensitive values
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+crash.*.log
