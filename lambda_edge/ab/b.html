@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A/B Testing - Variant B</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #2e1065;
+      color: #f5f3ff;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.5rem;
+    }
+    .box {
+      max-width: 560px;
+      background: #4c1d95;
+      border: 2px solid #c084fc;
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .pill {
+      display: inline-block;
+      background: #c084fc;
+      color: #2e1065;
+      font-weight: 800;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    h1 { margin: 0 0 0.75rem; font-size: 2rem; }
+    p { color: #ddd6fe; line-height: 1.6; }
+    .cookie {
+      margin-top: 1rem;
+      background: #2e1065;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+    }
+    a { display: inline-block; margin-top: 1.25rem; color: #e9d5ff; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <span class="pill">VARIANT B</span>
+    <h1>A/B Testing — Phiên bản B</h1>
+    <p>Bạn đang xem <code>/ab/b.html</code>. Giao diện màu tím giúp phân biệt ngay với Variant A khi F5 hoặc đổi cookie.</p>
+    <div class="cookie">Cookie hiện tại: <span id="cookie"></span></div>
+    <a href="../index.html">&larr; Quay lại trang chủ</a>
+  </main>
+  <script>
+    document.getElementById("cookie").textContent = document.cookie || "(trống)";
+  </script>
+</body>
+</html>

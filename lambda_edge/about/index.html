@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - URL Rewrite Demo</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.5rem;
+    }
+    .box {
+      max-width: 560px;
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .tag {
+      display: inline-block;
+      background: #0284c733;
+      color: #38bdf8;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h1 { margin: 0 0 0.75rem; color: #f8fafc; }
+    p { color: #cbd5e1; line-height: 1.6; }
+    code { color: #7dd3fc; }
+    a { display: inline-block; margin-top: 1.25rem; color: #38bdf8; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <span class="tag">URL Rewrite Demo</span>
+    <h1>Trang Giới Thiệu (/about/index.html)</h1>
+    <p>
+      Khi truy cập <code>/about</code> hoặc <code>/about/</code> qua CloudFront với S3 OAC,
+      S3 không tự trả về <code>index.html</code> ở thư mục con. Lambda@Edge (Origin Request)
+      có thể tự động rewrite URI thành <code>/about/index.html</code>.
+    </p>
+    <p>Path hiện tại trên trình duyệt: <code id="path"></code></p>
+    <a href="../index.html">&larr; Quay lại trang chủ</a>
+  </main>
+  <script>
+    document.getElementById("path").textContent = window.location.pathname;
+  </script>
+</body>
+</html>
