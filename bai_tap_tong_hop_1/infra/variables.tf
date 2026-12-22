@@ -31,7 +31,7 @@ variable "strict_nacl" {
 variable "postgres_version" {
   description = "PostgreSQL major/minor version supported in the target region"
   type        = string
-  default     = "18"
+  default     = "18.3"
 }
 
 variable "db_name" {
@@ -50,4 +50,28 @@ variable "db_password" {
   description = "Master password for RDS PostgreSQL (pass via TF_VAR_db_password or prompt)"
   type        = string
   sensitive   = true
+}
+
+variable "enable_lambda" {
+  description = "Set true once the Lambda container image is pushed to ECR (Bai 3)"
+  type        = bool
+  default     = false
+}
+
+variable "lambda_image_uri" {
+  description = "ECR image URI for the Lambda container (empty uses the created ECR repo :latest)"
+  type        = string
+  default     = ""
+}
+
+variable "lambda_architecture" {
+  description = "Lambda CPU architecture (arm64 or x86_64)"
+  type        = string
+  default     = "arm64"
+}
+
+variable "lambda_provisioned_concurrency" {
+  description = "Number of warm Lambda instances (20 per assignment; set 0 when idle to avoid charges)"
+  type        = number
+  default     = 20
 }

@@ -2,8 +2,8 @@ resource "aws_db_subnet_group" "this" {
   name        = "${var.project}-rds-subnet-group"
   description = "Private subnets for ${var.project}-vpc RDS"
   subnet_ids = [
-    aws_subnet.this["private-1"].id,
-    aws_subnet.this["private-2"].id,
+    aws_subnet.this["private-subnet-1"].id,
+    aws_subnet.this["private-subnet-2"].id,
   ]
 
   tags = {
@@ -57,24 +57,33 @@ resource "aws_vpc_security_group_egress_rule" "rds_ipv4" {
   cidr_ipv4         = "0.0.0.0/0"
 }
 
+resource "aws_vpc_security_group_egress_rule" "rds_ipv6" {
+  security_group_id = aws_security_group.rds.id
+  ip_protocol       = "-1"
+  cidr_ipv6         = "::/0"
+}
+
 resource "aws_db_instance" "postgres" {
-  identifier              = "${var.project}-postgres"
-  engine                  = "postgres"
-  engine_version          = var.postgres_version
-  instance_class          = "db.t4g.micro"
-  allocated_storage       = 20
-  storage_type            = "gp3"
-  storage_encrypted       = true
-  multi_az                = true
-  publicly_accessible     = false
-  db_subnet_group_name    = aws_db_subnet_group.this.name
-  vpc_security_group_ids  = [aws_security_group.rds.id]
-  db_name                 = var.db_name
-  username                = var.db_username
-  password                = var.db_password
-  backup_retention_period = 7
-  skip_final_snapshot     = true
-  deletion_protection     = false
+  identifier                 = "${var.project}-postgres"
+  engine                     = "postgres"
+  engine_version             = var.postgres_version
+  instance_class             = "db.t4g.micro"
+  allocated_storage          = 20
+  storage_type               = "gp3"
+  storage_encrypted          = true
+  multi_az                   = true
+  publicly_accessible        = false
+  db_subnet_group_name       = aws_db_subnet_group.this.name
+  vpc_security_group_ids     = [aws_security_group.rds.id]
+  db_name                    = var.db_name
+  username                   = var.db_username
+  password                   = var.db_password
+  ca_cert_identifier         = "rds-ca-rsa2048-g1"
+  auto_minor_version_upgrade = true
+  backup_retention_period    = 7
+  copy_tags_to_snapshot      = true
+  skip_final_snapshot        = true
+  deletion_protection        = false
 }
 
 resource "aws_secretsmanager_secret" "db" {
@@ -85,12 +94,13 @@ resource "aws_secretsmanager_secret" "db" {
 resource "aws_secretsmanager_secret_version" "db" {
   secret_id = aws_secretsmanager_secret.db.id
   secret_string = jsonencode({
-    username = var.db_username
-    password = var.db_password
-    engine   = "postgres"
-    host     = aws_db_instance.postgres.address
-    port     = aws_db_instance.postgres.port
-    dbname   = var.db_name
+    username             = var.db_username
+    password             = var.db_password
+    engine               = "postgres"
+    host                 = aws_db_instance.postgres.address
+    port                 = aws_db_instance.postgres.port
+    dbname               = var.db_name
+    dbInstanceIdentifier = aws_db_instance.postgres.identifier
   })
 }
 
@@ -129,8 +139,8 @@ resource "aws_db_proxy" "this" {
   role_arn               = aws_iam_role.rds_proxy.arn
   vpc_security_group_ids = [aws_security_group.rds_proxy.id]
   vpc_subnet_ids = [
-    aws_subnet.this["private-1"].id,
-    aws_subnet.this["private-2"].id,
+    aws_subnet.this["private-subnet-1"].id,
+    aws_subnet.this["private-subnet-2"].id,
   ]
 
   auth {
@@ -181,9 +191,12 @@ resource "aws_backup_plan" "rds_2x_daily" {
   name = "${var.project}-rds-backup-2x-daily"
 
   rule {
-    rule_name         = "twice-daily-snapshot"
-    target_vault_name = data.aws_backup_vault.default.name
-    schedule          = "cron(0 0,12 * * ? *)"
+    rule_name                    = "twice-daily-snapshot"
+    target_vault_name            = data.aws_backup_vault.default.name
+    schedule                     = "cron(30 0/12 * * ? *)"
+    schedule_expression_timezone = "Asia/Saigon"
+    start_window                 = 480
+    completion_window            = 10080
 
     lifecycle {
       delete_after = 7

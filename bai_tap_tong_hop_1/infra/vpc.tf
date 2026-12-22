@@ -7,25 +7,25 @@ locals {
   az_b = data.aws_availability_zones.available.names[1]
 
   subnets = {
-    public-1 = {
+    public-subnet-1 = {
       cidr_ipv4 = "10.0.1.0/24"
       ipv6_idx  = 0
       az        = local.az_a
       tier      = "public"
     }
-    public-2 = {
+    public-subnet-2 = {
       cidr_ipv4 = "10.0.2.0/24"
       ipv6_idx  = 1
       az        = local.az_b
       tier      = "public"
     }
-    private-1 = {
+    private-subnet-1 = {
       cidr_ipv4 = "10.0.11.0/24"
       ipv6_idx  = 2
       az        = local.az_a
       tier      = "private"
     }
-    private-2 = {
+    private-subnet-2 = {
       cidr_ipv4 = "10.0.12.0/24"
       ipv6_idx  = 3
       az        = local.az_b
@@ -52,7 +52,7 @@ resource "aws_subnet" "this" {
   vpc_id                          = aws_vpc.this.id
   cidr_block                      = each.value.cidr_ipv4
   ipv6_cidr_block                 = cidrsubnet(aws_vpc.this.ipv6_cidr_block, 8, each.value.ipv6_idx)
-  assign_ipv6_address_on_creation = true
+  assign_ipv6_address_on_creation = false
   availability_zone               = each.value.az
 
   tags = {

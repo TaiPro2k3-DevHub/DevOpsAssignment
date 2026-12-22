@@ -4,8 +4,11 @@
   "project": "f8",
   "vpc_cidr": "10.0.0.0/16",
   "strict_nacl": true,
-  "postgres_version": "18",
+  "postgres_version": "18.3",
   "db_name": "f8db",
   "db_username": "postgres",
-  "db_password": "REPLACE_WITH_YOUR_DB_PASSWORD"
+  "db_password": "REPLACE_WITH_YOUR_DB_PASSWORD",
+  "enable_lambda": false,
+  "lambda_architecture": "arm64",
+  "lambda_provisioned_concurrency": 20
 }
