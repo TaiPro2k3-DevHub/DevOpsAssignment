@@ -1,0 +1,15 @@
+services:
+  localstack:
+    container_name: localstack-practice
+    image: localstack/localstack:latest
+    ports:
+      - "127.0.0.1:14566:14566" # LocalStack Gateway (dùng cổng riêng 14566 tránh trùng 4566)
+    environment:
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:?}
+      - GATEWAY_LISTEN=0.0.0.0:14566
+      - LOCALSTACK_HOST=localhost.localstack.cloud:14566
+      - SERVICES=s3,dynamodb,lambda,apigateway,iam,sts
+      - DEBUG=0
+    volumes:
+      - "./volume:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock" # Cần để LocalStack chạy container Lambda
